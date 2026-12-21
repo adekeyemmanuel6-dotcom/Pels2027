@@ -1,6 +1,6 @@
 /* PELS 2027 · invitation envelope, background song, gifts page */
 (function(){
-  const SONG_SRC='assets/song.mp3';            // <- drop your song here
+  const SONG_SRC='assets/song.m4a';            // <- drop your song here
   const S=sessionStorage;
   const $=(s,r=document)=>r.querySelector(s);
 
