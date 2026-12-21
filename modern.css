@@ -333,3 +333,27 @@ body.menu-open .menu-toggle span:last-child{transform:translateY(-4px) rotate(-4
 .give .button,.give button,.give-button{border-radius:0!important}
 @media(max-width:1024px){.give{grid-template-columns:1fr}.give-aside{position:static}}
 @media(max-width:680px){.give-decoration{display:none}.amount-options button:last-child:nth-child(odd){grid-column:1/-1}}
+
+/* ================= Minimal home ================= */
+.hero{min-height:min(92svh,880px)}
+.hero-content{padding-bottom:clamp(56px,8vw,110px)}
+.needs-summary{max-width:1300px;margin:0 auto 40px;display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--hair-dark)}
+.needs-summary p{margin:0;padding:22px 20px 22px 0;display:flex;flex-direction:column;gap:4px}
+.needs-summary p+p{padding-left:24px;border-left:1px solid var(--hair-dark)}
+.needs-summary span{font:600 .62rem var(--ui);letter-spacing:.26em;text-transform:uppercase;color:var(--mute)}
+.needs-summary strong{font:400 clamp(1.5rem,2.6vw,2.2rem) var(--display);color:var(--text)}
+.support-band{background:var(--ink);color:var(--bone);text-align:center;padding:clamp(88px,11vw,150px) var(--gutter)}
+.support-band .eyebrow{justify-content:center}
+.support-band h2{font-size:clamp(2.6rem,6.5vw,5.4rem);color:var(--bone);margin:20px 0 18px}
+.support-band h2 em{color:var(--gold-soft)}
+.support-band>p{color:rgba(243,238,228,.7);max-width:520px;margin:0 auto 36px}
+.support-actions{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.need-image-wrap{background:var(--plum)}
+.need-button:disabled{opacity:.5;cursor:not-allowed}
+.story{padding-block:clamp(80px,10vw,150px)}
+@media(max-width:900px){.needs-summary{grid-template-columns:1fr 1fr}.needs-summary p:nth-child(3){padding-left:0;border-left:0}.needs-summary p:nth-child(n+3){border-top:1px solid var(--hair-dark)}}
+@media(max-width:680px){.support-actions{flex-direction:column}.support-actions .button{width:100%}}
+.need-image-wrap{aspect-ratio:4/3}
+.story-photo,.photo-frame{align-self:start}
+.story{align-items:center}
+.photo-art{height:clamp(360px,42vw,560px)!important}

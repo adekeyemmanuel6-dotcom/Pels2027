@@ -1,149 +1,92 @@
+/* PELS 2027 · wedding needs, sponsorship dialog, toast */
 const defaultWeddingNeeds = [
-  {slug:'hall-venue',name:'Hall / Venue',cost:700000,icon:'⌂',image:'venue',description:'A welcoming space for family and friends to gather and celebrate.'},
-  {slug:'dj-sound',name:'DJ & Sound',cost:400000,icon:'♫',image:'dj',description:'Music and sound that bring warmth and energy to the celebration.'},
-  {slug:'live-band',name:'Live Band',cost:400000,icon:'♪',image:'music',description:'Live music to make the special moments feel even more memorable.'},
-  {slug:'small-chops',name:'Small Chops',cost:150000,icon:'❋',image:'food',description:'Thoughtful bites for guests to enjoy throughout the celebration.'},
-  {slug:'bouncers',name:'Bouncers',cost:150000,icon:'◇',image:'security',description:'A welcoming, secure environment for everyone attending.'},
-  {slug:'ushers',name:'Ushers',cost:150000,icon:'✧',image:'ushers',description:'Friendly guidance and care for guests on the day.'},
-  {slug:'photography-cinematography',name:'Photography & Cinematography',cost:850000,icon:'◎',image:'photography',description:'Preserving the joy, emotions, and moments we will treasure forever.'},
-  {slug:'decoration',name:'Decoration',cost:700000,icon:'❀',image:'decor',description:'Beautiful details to make the celebration feel like our own.'},
-  {slug:'cake',name:'Cake',cost:200000,icon:'♧',image:'cake',description:'A joyful centrepiece to share with the people we love.'},
-  {slug:'mc',name:'MC / Master of Ceremonies',cost:150000,icon:'✦',image:'mc',description:'A warm guiding presence through the celebration.'},
-  {slug:'drinks',name:'Drinks',cost:300000,icon:'♢',image:'drinks',description:'Refreshments for our guests as we celebrate together.'},
-  {slug:'wine',name:'Wine',cost:100000,icon:'⌑',image:'wine',description:'A celebratory toast to the beginning of our life together.'},
-  {slug:'dance-floor-effects',name:'Dance Floor Effects',cost:100000,icon:'✴',image:'dance',description:'A little extra sparkle for the moments we share on the dance floor.'},
-  {slug:'souvenirs',name:'Souvenirs',cost:550000,icon:'❦',image:'souvenirs',description:'A keepsake for guests to remember this day by.'}
+  {slug:'hall-venue',name:'Hall / Venue',cost:800000,image:'venue',description:'A welcoming space for family and friends to gather and celebrate.'},
+  {slug:'dj-sound',name:'DJ & Sound',cost:400000,image:'dj',description:'Music and sound for the celebration.'},
+  {slug:'live-band',name:'Live Band',cost:400000,image:'music',description:'Live music for the special moments.'},
+  {slug:'small-chops',name:'Small Chops',cost:150000,image:'food',description:'Thoughtful bites for guests to enjoy.'},
+  {slug:'bouncers',name:'Bouncers',cost:150000,image:'security',description:'A welcoming, secure environment for guests.'},
+  {slug:'ushers',name:'Ushers',cost:150000,image:'ushers',description:'Friendly guidance and care for guests.'},
+  {slug:'photography-cinematography',name:'Photography & Cinematography',cost:900000,image:'photography',description:'Preserving the joy and moments we will treasure.'},
+  {slug:'decoration',name:'Decoration',cost:700000,image:'decor',description:'Beautiful details to make the celebration feel like our own.'},
+  {slug:'cake',name:'Cake',cost:250000,image:'cake',description:'A joyful centrepiece to share.'},
+  {slug:'mc',name:'MC / Master of Ceremonies',cost:150000,image:'mc',description:'A warm guiding presence through the celebration.'},
+  {slug:'drinks',name:'Drinks',cost:300000,image:'drinks',description:'Refreshments for our guests.'},
+  {slug:'wine',name:'Wine',cost:100000,image:'wine',description:'A celebratory toast.'},
+  {slug:'dance-floor-effects',name:'Dance Floor Effects',cost:100000,image:'dance',description:'A little extra sparkle for the dance floor.'},
+  {slug:'souvenirs',name:'Souvenirs',cost:550000,image:'souvenirs',description:'Keepsakes for guests to remember the day.'}
 ];
-const needImages={venue:'venue.jpg',dj:'dj.svg',music:'music.svg',food:'food.svg',security:'security.svg',ushers:'ushers.svg',photography:'photography.svg',decor:'decor.jpg',cake:'cake.svg',mc:'mc.svg',drinks:'drinks.svg',wine:'wine.svg',dance:'dance.jpg',souvenirs:'souvenirs.svg'};
-let weddingNeeds = [...defaultWeddingNeeds];
+/* Free stock photos (Unsplash License) saved in assets/needs/ */
+const needImage=(key)=>`assets/needs/${key}.jpg`;
+let weddingNeeds=[...defaultWeddingNeeds];
 const nf=new Intl.NumberFormat('en-NG',{maximumFractionDigits:0});
-const money=(value)=>`₦${nf.format(value)}`;
-let activeNeed=null,activeAmount=0;
-let confirmedByItem=new Map();
-function escapeHtml(value=''){
-  return String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
-}
+const money=(v)=>`₦${nf.format(v)}`;
+let activeNeed=null,confirmedByItem=new Map();
+const $=(s)=>document.querySelector(s);
+const escapeHtml=(v='')=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
 function renderNeeds(contributions=[]){
-  const sponsoredByItem=new Map();
-  let totalReceived=0;
-  for(const gift of contributions){
-    const amount=Math.max(0,Number(gift.amountNGN)||0);
-    totalReceived+=amount;
-    if(gift.itemSlug && gift.itemSlug!=='general')sponsoredByItem.set(gift.itemSlug,(sponsoredByItem.get(gift.itemSlug)||0)+amount);
+  const byItem=new Map();let received=0;
+  for(const g of contributions){
+    const a=Math.max(0,Number(g.amountNGN)||0);received+=a;
+    if(g.itemSlug&&g.itemSlug!=='general')byItem.set(g.itemSlug,(byItem.get(g.itemSlug)||0)+a);
   }
-  confirmedByItem=sponsoredByItem;
-  const totalBudget=weddingNeeds.reduce((sum,need)=>sum+need.cost,0);
-  const fullySponsored=weddingNeeds.filter(need=>(sponsoredByItem.get(need.slug)||0)>=need.cost).length;
-  document.querySelector('#budget-total').textContent=money(totalBudget);
-  document.querySelector('#total-received').textContent=money(totalReceived);
-  document.querySelector('#budget-remaining').textContent=money(Math.max(0,totalBudget-totalReceived));
-  document.querySelector('#fully-sponsored').textContent=`${fullySponsored} fully sponsored`;
-  document.querySelector('#budget-list').innerHTML=weddingNeeds.map(n=>`<div class="budget-row"><span>${escapeHtml(n.name)}</span><span>${money(n.cost)}</span></div>`).join('');
-  document.querySelector('#needs-grid').innerHTML=weddingNeeds.map((n,i)=>{
-    const funded=sponsoredByItem.get(n.slug)||0;
-    const remaining=Math.max(0,n.cost-funded);
-    const percentage=Math.min(100,Math.round(funded/n.cost*100));
-    const status=percentage>=100?'Fully Sponsored — Thank You!':funded>0?'Partially Sponsored':'Available';
+  confirmedByItem=byItem;
+  const total=weddingNeeds.reduce((s,n)=>s+n.cost,0);
+  const full=weddingNeeds.filter(n=>(byItem.get(n.slug)||0)>=n.cost).length;
+  const set=(id,v)=>{const e=$(id);if(e)e.textContent=v};
+  set('#budget-total',money(total));set('#total-received',money(received));
+  set('#budget-remaining',money(Math.max(0,total-received)));set('#fully-sponsored',`${full} of ${weddingNeeds.length}`);
+  $('#needs-grid').innerHTML=weddingNeeds.map((n,i)=>{
+    const funded=byItem.get(n.slug)||0,remaining=Math.max(0,n.cost-funded),pct=Math.min(100,Math.round(funded/n.cost*100));
+    const done=pct>=100;
+    const status=done?'Fully sponsored':funded>0?'Partially sponsored':'Available';
     const label=funded>0?`${money(funded)} sponsored · ${money(remaining)} remaining`:'Be the first to support this item';
-    const image=needImages[n.image]||needImages.decor;
-    return `<article class="need-card"><div class="need-image-wrap"><img class="need-image" src="assets/${image}" alt="${escapeHtml(n.name)} inspiration" loading="lazy"><span class="need-icon" aria-hidden="true">${escapeHtml(n.icon)}</span><span class="status ${funded>0?'partial':'available'}">${status}</span></div><div class="need-card-copy"><h3>${escapeHtml(n.name)}</h3><p>${escapeHtml(n.description)}</p><div class="need-cost"><span>Estimated cost</span><strong>${money(n.cost)}</strong></div><div class="progress-info"><span>${label}</span><span>${percentage}%</span></div><div class="progress-track" role="progressbar" aria-label="${escapeHtml(n.name)} sponsorship progress" aria-valuenow="${percentage}" aria-valuemin="0" aria-valuemax="100"><span style="width:${percentage}%"></span></div><button class="need-button" data-need="${i}" ${percentage>=100?'disabled':''}>${percentage>=100?'Fully Sponsored':'Sponsor This Item'} <span>↗</span></button></div></article>`;
+    return `<article class="need-card"><div class="need-image-wrap"><img class="need-image" src="${needImage(n.image||'decor')}" alt="${escapeHtml(n.name)}" width="500" height="400" loading="lazy" decoding="async"><span class="status ${funded>0?'partial':'available'}">${status}</span></div><div class="need-card-copy"><h3>${escapeHtml(n.name)}</h3><p>${escapeHtml(n.description)}</p><div class="need-cost"><span>Estimated cost</span><strong>${money(n.cost)}</strong></div><div class="progress-info"><span>${label}</span><span>${pct}%</span></div><div class="progress-track" role="progressbar" aria-label="${escapeHtml(n.name)} sponsorship progress" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><span style="width:${pct}%"></span></div><button class="need-button" type="button" data-need="${i}" ${done?'disabled':''}>${done?'Fully Sponsored':'Sponsor This Item'} <span aria-hidden="true">↗</span></button></div></article>`;
   }).join('');
   document.querySelectorAll('[data-need]').forEach(b=>b.addEventListener('click',()=>openContribution(weddingNeeds[Number(b.dataset.need)])));
 }
 renderNeeds();
+
+/* Live data from Sanity (sanity-live.js calls this) */
 window.pelsRenderSanityData=(data)=>{
-  const current=data?.budget?.items;
-  if(Array.isArray(current)&&current.length){
-    const defaults=new Map(defaultWeddingNeeds.map(need=>[need.slug,need]));
-    weddingNeeds=current.map(item=>{const fallback=defaults.get(item.slug)||{};return {name:item.name||item.slug,cost:Number(item.amountNGN)||0,slug:item.slug,description:item.description||'',icon:fallback.icon||'✧',image:fallback.image||'decor'}}).filter(item=>item.cost>0&&item.slug);
+  const items=data?.budget?.items;
+  if(Array.isArray(items)&&items.length){
+    const defaults=new Map(defaultWeddingNeeds.map(n=>[n.slug,n]));
+    weddingNeeds=items.map(it=>{const f=defaults.get(it.slug)||{};return {name:it.name||it.slug,cost:Number(it.amountNGN)||0,slug:it.slug,description:it.description||f.description||'',image:f.image||'decor'}}).filter(n=>n.cost>0&&n.slug);
   }
   renderNeeds(Array.isArray(data?.contributions)?data.contributions:[]);
 };
-const dialog=document.querySelector('#contribution-dialog');
+
+/* Sponsorship dialog */
+const dialog=$('#contribution-dialog');
+function showToast(text){const t=$('.toast');t.textContent=text;t.classList.add('show');clearTimeout(showToast.timer);showToast.timer=setTimeout(()=>t.classList.remove('show'),2800)}
 function showTransferDetails(amount){
-  activeAmount=amount;
-  document.querySelector('#dialog-amount').textContent=`${activeNeed?activeNeed.name:'General wedding contribution'} · ${money(amount)} NGN`;
-  document.querySelector('#amount-step').hidden=true;
-  document.querySelector('#transfer-step').hidden=false;
+  $('#dialog-amount').textContent=`${activeNeed?activeNeed.name:'General wedding contribution'} · ${money(amount)} NGN`;
+  $('#amount-step').hidden=true;$('#transfer-step').hidden=false;
 }
-function openContribution(need=null,amount=null){
+function openContribution(need=null){
   activeNeed=need;
-  document.querySelector('.transfer-note').textContent='After your transfer, keep your receipt. The couple verifies transfers in OPay and records confirmed gifts; the public progress then updates automatically.';
-  document.querySelector('#dialog-title').textContent=need?'Sponsor a wedding need':'Thank you for your kindness';
-  document.querySelector('#dialog-message').textContent=need?`Choose a full or partial amount for ${need.name}. Transfer the selected amount to the OPay account shown next.`:'Transfer your selected contribution to the OPay account below.';
-  const input=document.querySelector('#item-amount');
+  $('#dialog-title').textContent=need?'Sponsor a wedding need':'Contribute any amount';
+  $('#dialog-message').textContent=need?`Choose a full or partial amount for ${need.name}. Transfer the selected amount to the OPay account shown next.`:'Choose any amount, then transfer it to the OPay account shown next.';
   const remaining=need?Math.max(0,need.cost-(confirmedByItem.get(need.slug)||0)):0;
-  input.value=amount||remaining||'';
-  input.max=need?remaining:'';
+  const input=$('#item-amount');
+  input.value=remaining||'';input.max=need?remaining:'';
   input.setAttribute('aria-label',need?`Amount to sponsor ${need.name}`:'Contribution amount in naira');
-  document.querySelector('#amount-hint').textContent=need?`Item estimate: ${money(need.cost)}. Remaining to sponsor: ${money(remaining)}.`:'';
-  document.querySelector('#amount-step').hidden=!need;
-  document.querySelector('#transfer-step').hidden=!!need;
-  if(!need&&amount)showTransferDetails(amount);
-  if(typeof dialog.showModal==='function')dialog.showModal();else showToast('Your bank transfer details are ready.');
+  $('#amount-hint').textContent=need?`Item estimate: ${money(need.cost)}. Remaining to sponsor: ${money(remaining)}.`:'Any amount is appreciated.';
+  $('#amount-step').hidden=false;$('#transfer-step').hidden=true;
+  if(typeof dialog.showModal==='function')dialog.showModal();else showToast('Please transfer to OPay 8079747711 (Peace Adeola Akinyemi).');
 }
 document.querySelectorAll('.dialog-close,.dialog-ok').forEach(b=>b.addEventListener('click',()=>dialog.close()));
 dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
-document.querySelector('#show-transfer').addEventListener('click',()=>{
-  const amount=Number(document.querySelector('#item-amount').value);
-  const need=activeNeed;
+$('#show-transfer').addEventListener('click',()=>{
+  const amount=Number($('#item-amount').value);
   if(!Number.isFinite(amount)||amount<1){showToast('Enter a contribution amount greater than zero.');return}
-  const remaining=need?Math.max(0,need.cost-(confirmedByItem.get(need.slug)||0)):0;
-  if(need&&amount>remaining){showToast(`Enter no more than the remaining ${money(remaining)}.`);return}
+  const remaining=activeNeed?Math.max(0,activeNeed.cost-(confirmedByItem.get(activeNeed.slug)||0)):Infinity;
+  if(amount>remaining){showToast(`Enter no more than the remaining ${money(remaining)}.`);return}
   showTransferDetails(amount);
 });
-document.querySelector('#copy-account').addEventListener('click',async()=>{
-  try{await navigator.clipboard.writeText('8079747711');document.querySelector('#copy-account').textContent='Account number copied'}
+$('#copy-account').addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText('8079747711');$('#copy-account').textContent='Account number copied'}
   catch{showToast('Account number: 8079747711')}
 });
-let selectedAmount=null;
-document.querySelectorAll('.amount-options button').forEach(btn=>btn.addEventListener('click',()=>{
-  document.querySelectorAll('.amount-options button').forEach(b=>b.classList.toggle('selected',b===btn));
-  selectedAmount=Number(btn.dataset.amount);document.querySelector('#custom-amount').value='';
-}));
-document.querySelector('#custom-amount').addEventListener('input',e=>{selectedAmount=Number(e.target.value)||null;document.querySelectorAll('.amount-options button').forEach(b=>b.classList.remove('selected'))});
-document.querySelector('#contribute').addEventListener('click',()=>{
-  const amount=selectedAmount;
-  if(!amount||amount<=0){showToast('Choose an amount to continue.');document.querySelector('#custom-amount').focus();return}
-  openContribution(null,amount);
-});
-function showToast(text){const t=document.querySelector('.toast');t.textContent=text;t.classList.add('show');clearTimeout(showToast.timer);showToast.timer=setTimeout(()=>t.classList.remove('show'),2800)}
-
-let installmentPlan=null;
-const pledgeTotal=document.querySelector('#pledge-total');
-const pledgeParts=document.querySelector('#pledge-parts');
-const installmentPreview=document.querySelector('#installment-preview');
-const installmentMoney=(amount)=>money(Math.floor(amount));
-function updateInstallmentPreview(){
-  if(!pledgeTotal||!pledgeParts||!installmentPreview)return;
-  const total=Math.round(Number(pledgeTotal.value));
-  const parts=Math.round(Number(pledgeParts.value));
-  if(!Number.isFinite(total)||total<10000||total>1000000||!Number.isFinite(parts)||parts<2||parts>100||Math.floor(total/parts)<10000){
-    installmentPreview.innerHTML='<p class="planner-error">Choose ₦10,000–₦1,000,000 and 2–100 transfers of at least ₦10,000 each.</p>';
-    installmentPlan=null;return;
-  }
-  const base=Math.floor(total/parts),remainder=total-base*parts;
-  const first=base+(remainder>0?1:0);
-  installmentPlan={total,parts,first,ref:`PELS-${Math.random().toString(36).slice(2,7).toUpperCase()}`};
-  installmentPreview.innerHTML=`<div><span>Your planned gift</span><strong>${money(total)}</strong></div><div><span>First transfer (${remainder?'slightly adjusted to match total':'equal part'})</span><strong>${money(first)}</strong></div><div><span>Then</span><strong>${parts-1} × ${money(base)}</strong></div><small>${parts} transfers · Only completed transfers are included in public progress.</small>`;
-}
-if(pledgeTotal&&pledgeParts){
-  pledgeTotal.addEventListener('input',updateInstallmentPreview);
-  pledgeParts.addEventListener('input',updateInstallmentPreview);
-  updateInstallmentPreview();
-  document.querySelector('#start-installment').addEventListener('click',()=>{
-    updateInstallmentPreview();if(!installmentPlan){showToast('Please adjust your gift or number of transfers.');return;}
-    openContribution(null,installmentPlan.first);
-    document.querySelector('#dialog-title').textContent='Your first transfer';
-    document.querySelector('#dialog-message').textContent=`Part 1 of ${installmentPlan.parts} toward your ${money(installmentPlan.total)} gift. Keep your reference ${installmentPlan.ref} for each transfer.`;
-    document.querySelector('#dialog-amount').textContent=`Part 1 of ${installmentPlan.parts} · ${money(installmentPlan.first)} · ${installmentPlan.ref}`;
-    document.querySelector('.transfer-note').textContent=`Use reference ${installmentPlan.ref} with every transfer so the installments are easier to match. After this first part, send ${installmentPlan.parts-1} more transfers of ${money(Math.floor(installmentPlan.total/installmentPlan.parts))} each. The couple confirms each payment in OPay before it appears in the live progress.`;
-  });
-}
-
-const motionPreference=window.matchMedia('(prefers-reduced-motion: reduce)');
-if(!motionPreference.matches&&'IntersectionObserver'in window){
-  const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');revealObserver.unobserve(entry.target)}}),{threshold:.12});
-  document.querySelectorAll('.section,.closing-inner,.need-card,.vision-card').forEach((element,index)=>{element.classList.add('motion-reveal');if(element.classList.contains('need-card')||element.classList.contains('vision-card'))element.style.setProperty('--reveal-delay',`${Math.min(index%6,5)*65}ms`);revealObserver.observe(element)});
-}
-
+$('#give-any').addEventListener('click',()=>openContribution(null));
