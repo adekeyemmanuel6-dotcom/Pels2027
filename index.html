@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="luxury.css" />
   <link rel="stylesheet" href="features.css" />
+  <link rel="stylesheet" href="redesign.css" />
 </head>
 <body>
   <div class="invite" id="invite" role="dialog" aria-label="Wedding invitation">
@@ -63,6 +64,7 @@
   <div class="toast" role="status" aria-live="polite"></div>
   <script src="app.js"></script>
   <script src="features.js"></script>
+  <script>if(!matchMedia("(prefers-reduced-motion:reduce)").matches&&"IntersectionObserver"in window){const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add("is-in");io.unobserve(x.target)}}),{threshold:.12});document.querySelectorAll(".section-heading,.story-copy,.chapter,.vision-card,.steps article,.method,.faq-head").forEach(el=>{el.classList.add("reveal");io.observe(el)})}</script>
   <script>window.PELS_SANITY_CONFIG = {projectId: "qbz6zucr", dataset: "production"};</script>
   <script type="module" src="sanity-live.js"></script>
 </body>

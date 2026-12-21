@@ -14,7 +14,7 @@ const defaultWeddingNeeds = [
   {slug:'dance-floor-effects',name:'Dance Floor Effects',cost:100000,icon:'✴',image:'dance',description:'A little extra sparkle for the moments we share on the dance floor.'},
   {slug:'souvenirs',name:'Souvenirs',cost:550000,icon:'❦',image:'souvenirs',description:'A keepsake for guests to remember this day by.'}
 ];
-const needImages={venue:'venue.jpg',dj:'dj.jpg',music:'music.jpg',food:'food.jpg',security:'security.jpg',ushers:'ushers.jpg',photography:'photography.jpg',decor:'decor.jpg',cake:'cake.jpg',mc:'mc.jpg',drinks:'drinks.jpg',wine:'wine.jpg',dance:'dance.jpg',souvenirs:'souvenirs.jpg'};
+const needImages={venue:'venue.jpg',dj:'dj.svg',music:'music.svg',food:'food.svg',security:'security.svg',ushers:'ushers.svg',photography:'photography.svg',decor:'decor.jpg',cake:'cake.svg',mc:'mc.svg',drinks:'drinks.svg',wine:'wine.svg',dance:'dance.jpg',souvenirs:'souvenirs.svg'};
 let weddingNeeds = [...defaultWeddingNeeds];
 const nf=new Intl.NumberFormat('en-NG',{maximumFractionDigits:0});
 const money=(value)=>`₦${nf.format(value)}`;

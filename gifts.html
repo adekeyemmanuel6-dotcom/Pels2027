@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="luxury.css" />
   <link rel="stylesheet" href="features.css" />
+  <link rel="stylesheet" href="redesign.css" />
 </head>
 <body>
   <header class="site-header" id="top">
@@ -36,12 +37,13 @@
           <article class="method wide bank"><div class="method-top"><span class="method-icon">⌂</span><span class="method-num">04</span></div><h3>OPay</h3><span class="acct-name">Peace Adeola Akinyemi</span><p class="acct-no" id="acct-no">8079747711</p><button class="method-btn" id="copy-acct" type="button" data-number="8079747711">Copy account number</button></article>
           <article class="method wide surprise"><div class="method-top"><span class="method-icon">♡</span><span class="method-num">05</span></div><h3>Surprise us</h3><p>Prefer to choose something yourself? We'd be delighted by any thoughtful surprise: physical, handmade, sentimental, or an experience to enjoy together.</p><a class="method-btn" href="" target="_blank" rel="noopener" data-link="delivery">Arrange delivery ↗</a></article>
         </div>
-        <p class="gift-note">🎁 Whether it's a gift, a kind note, or simply celebrating beside us, your thoughtfulness means the world. Nothing is expected, and your presence remains our priority.</p>
+        <p class="gift-note">Whether it's a gift, a kind note, or simply celebrating beside us, your thoughtfulness means the world. Nothing is expected, and your presence remains our priority.</p>
       </div>
     </section>
     <section class="return-home"><a href="index.html">← Return home</a></section>
   </main>
   <script>document.querySelectorAll('.method-btn[data-link]').forEach(a=>{if(!a.getAttribute('href')){a.setAttribute('aria-disabled','true');a.removeAttribute('target');a.textContent='Link coming soon'}})</script>
   <script src="features.js"></script>
+  <script>if(!matchMedia("(prefers-reduced-motion:reduce)").matches&&"IntersectionObserver"in window){const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add("is-in");io.unobserve(x.target)}}),{threshold:.12});document.querySelectorAll(".section-heading,.story-copy,.chapter,.vision-card,.steps article,.method,.faq-head").forEach(el=>{el.classList.add("reveal");io.observe(el)})}</script>
 </body>
 </html>
