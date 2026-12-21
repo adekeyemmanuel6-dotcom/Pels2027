@@ -21,7 +21,15 @@
   const t=parseFloat(S.getItem('pels-song-time'));
   if(t)audio.addEventListener('loadedmetadata',()=>{try{audio.currentTime=t%audio.duration}catch(e){}},{once:true});
   addEventListener('pagehide',()=>S.setItem('pels-song-time',audio.currentTime||0));
-  if(S.getItem('pels-song')==='on')play();   // resume after navigating between pages
+  /* Start the song as soon as the visitor arrives. Browsers only allow sound after a
+     first touch/click/key press, so if the immediate attempt is blocked we start on the first one. */
+  if(S.getItem('pels-song')!=='off'){
+    audio.play().then(()=>{S.setItem('pels-song','on');sync()}).catch(()=>{
+      const evs=['pointerdown','touchstart','keydown','click'];
+      const kick=(ev)=>{if(ev&&ev.target&&ev.target.closest&&ev.target.closest('.song-toggle'))return;evs.forEach(e=>removeEventListener(e,kick,true));if(audio.paused&&S.getItem('pels-song')!=='off')play()};
+      evs.forEach(e=>addEventListener(e,kick,true));
+    });
+  }
 
   /* ---------- Invitation envelope (home page only) ---------- */
   const invite=$('#invite');
@@ -29,13 +37,23 @@
     if(S.getItem('pels-opened')||location.hash){invite.remove()}
     else{
       document.body.classList.add('invite-lock');
-      const finish=()=>{S.setItem('pels-opened','1');invite.classList.add('is-gone');document.body.classList.remove('invite-lock');setTimeout(()=>invite.remove(),1000)};
-      $('.seal',invite).addEventListener('click',()=>{
-        if(invite.classList.contains('is-open'))return;
-        invite.classList.add('is-open');play();        // click = user gesture, so music may start
-        setTimeout(finish,1700);
+      // floating hearts and stars
+      const box=$('.invite-particles',invite);
+      [[5,15,'✦'],[14,9,'♥'],[25,12,'♥'],[39,8,'✦'],[52,14,'♥'],[65,10,'♥'],[76,16,'✦'],[87,9,'♥'],[95,13,'♥']].forEach(([l,f,g],i)=>{
+        const e=document.createElement('span');e.textContent=g;
+        e.style.cssText=`left:${l}%;font-size:${f}px;--dx:${(i%2?-1:1)*(6+i*2)}px;--rot:${(i%2?-1:1)*(10+i*3)}deg;animation-duration:${14+i*2.3}s;animation-delay:${-i*3.1}s`;
+        box.appendChild(e);
       });
-      $('.skip-invite',invite).addEventListener('click',finish);
+      const seal=$('#seal',invite);
+      const finish=()=>{S.setItem('pels-opened','1');invite.classList.add('is-gone');document.body.classList.remove('invite-lock');setTimeout(()=>invite.remove(),1000)};
+      const open=()=>{
+        if(invite.classList.contains('is-open'))return;
+        invite.classList.add('is-open');play();
+        setTimeout(finish,2600);
+      };
+      seal.addEventListener('click',open);
+      $('#seal-hint',invite).addEventListener('click',open);
+      seal.focus({preventScroll:true});
     }
   }
 

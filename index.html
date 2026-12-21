@@ -18,14 +18,24 @@
   <link rel="stylesheet" href="redesign.css" />
 </head>
 <body>
-  <div class="invite" id="invite" role="dialog" aria-label="Wedding invitation">
-    <div class="invite-dots"></div><span class="invite-star" style="left:30%;top:18%"></span><span class="invite-star"></span><span class="invite-star"></span><span class="invite-star"></span><span class="invite-star"></span>
-    <button class="skip-invite" type="button">SKIP</button>
+  <div class="invite" id="invite" role="dialog" aria-modal="true" aria-labelledby="invite-title">
+    <div class="invite-glow-bg"></div>
+    <div class="invite-particles" aria-hidden="true"></div>
+    <div class="invite-stars"></div>
+    <div class="invite-sweep" aria-hidden="true"></div>
+    <div class="invite-burst" aria-hidden="true"></div>
+    <span class="invite-sparkle" style="left:8%;top:18%"></span><span class="invite-sparkle" style="left:20%;top:72%;animation-delay:.6s"></span><span class="invite-sparkle" style="left:31%;top:12%;animation-delay:1.1s"></span><span class="invite-sparkle" style="left:76%;top:14%;animation-delay:1.6s"></span><span class="invite-sparkle" style="left:90%;top:34%;animation-delay:.3s"></span><span class="invite-sparkle" style="left:83%;top:76%;animation-delay:2s"></span><span class="invite-sparkle" style="left:63%;top:88%;animation-delay:1.3s"></span><span class="invite-sparkle" style="left:11%;top:48%;animation-delay:.9s"></span>
     <div class="invite-inner">
-      <p class="invite-eyebrow">A SPECIAL INVITATION</p>
-      <h2>You have a letter from<br/>Peace &amp; Emmanuel</h2>
-      <div class="envelope"><div class="env-back"></div><div class="env-letter">PELS 2027</div><div class="env-front"></div><div class="env-flap"></div><button class="seal" type="button" aria-label="Tap the seal to open the invitation">P&amp;E</button></div>
-      <p class="invite-hint">Tap the seal to open</p>
+      <div class="invite-head"><p class="invite-eyebrow">A special invitation</p><h2 id="invite-title">You have a letter from Peace &amp; Emmanuel</h2></div>
+      <div class="invitation-envelope" id="envelope">
+        <div class="env-emboss"></div>
+        <div class="env-flap"><div class="env-emboss"></div></div>
+        <div class="env-bottom"></div><div class="env-left"></div><div class="env-right"></div>
+        <div class="env-letter"><span class="shine"></span><p class="l-eyebrow">The wedding celebration</p><p class="l-mono">P&amp;E</p><p class="l-tag">Destined by Grace. Bound by Love.</p><i class="l-rule"></i><p class="l-date">PELS · 2027</p></div>
+        <div class="env-seal-glow"></div>
+        <div class="env-seal-wrap"><button class="invitation-seal" id="seal" type="button" aria-label="Open Peace and Emmanuel's wedding invitation"><span>P&amp;E</span></button></div>
+      </div>
+      <div class="invite-foot"><button type="button" id="seal-hint">Tap the seal to open</button></div>
     </div>
   </div>
   <div class="announcement"><span class="gold-dot"></span> Destined by Grace. Bound by Love. <span class="announcement-year">PELS 2027</span></div>
