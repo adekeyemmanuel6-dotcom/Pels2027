@@ -41,7 +41,7 @@ function renderNeeds(contributions=[]){
     const done=pct>=100;
     const status=done?'Fully sponsored':funded>0?'Partially sponsored':'Available';
     const label=funded>0?`${money(funded)} sponsored · ${money(remaining)} remaining`:'Be the first to support this item';
-    return `<article class="need-card"><div class="need-image-wrap"><img class="need-image" src="${needImage(n.image||'decor')}" alt="${escapeHtml(n.name)}" width="500" height="400" loading="lazy" decoding="async"><span class="status ${funded>0?'partial':'available'}">${status}</span></div><div class="need-card-copy"><h3>${escapeHtml(n.name)}</h3><p>${escapeHtml(n.description)}</p><div class="need-cost"><span>Estimated cost</span><strong>${money(n.cost)}</strong></div><div class="progress-info"><span>${label}</span><span>${pct}%</span></div><div class="progress-track" role="progressbar" aria-label="${escapeHtml(n.name)} sponsorship progress" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><span style="width:${pct}%"></span></div><button class="need-button" type="button" data-need="${i}" ${done?'disabled':''}>${done?'Fully Sponsored':'Sponsor This Item'} <span aria-hidden="true">↗</span></button></div></article>`;
+    return `<article class="need-card"><div class="need-image-wrap"><img class="need-image" src="${n.imageUrl?n.imageUrl+'?w=1000&h=800&fit=crop&auto=format':needImage(n.image||'decor')}" alt="${escapeHtml(n.name)}" width="500" height="400" loading="lazy" decoding="async"><span class="status ${funded>0?'partial':'available'}">${status}</span></div><div class="need-card-copy"><h3>${escapeHtml(n.name)}</h3><p>${escapeHtml(n.description)}</p><div class="need-cost"><span>Estimated cost</span><strong>${money(n.cost)}</strong></div><div class="progress-info"><span>${label}</span><span>${pct}%</span></div><div class="progress-track" role="progressbar" aria-label="${escapeHtml(n.name)} sponsorship progress" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><span style="width:${pct}%"></span></div><button class="need-button" type="button" data-need="${i}" ${done?'disabled':''}>${done?'Fully Sponsored':'Sponsor This Item'} <span aria-hidden="true">↗</span></button></div></article>`;
   }).join('');
   document.querySelectorAll('[data-need]').forEach(b=>b.addEventListener('click',()=>openContribution(weddingNeeds[Number(b.dataset.need)])));
 }
@@ -52,7 +52,7 @@ window.pelsRenderSanityData=(data)=>{
   const items=data?.budget?.items;
   if(Array.isArray(items)&&items.length){
     const defaults=new Map(defaultWeddingNeeds.map(n=>[n.slug,n]));
-    weddingNeeds=items.map(it=>{const f=defaults.get(it.slug)||{};return {name:it.name||it.slug,cost:Number(it.amountNGN)||0,slug:it.slug,description:it.description||f.description||'',image:f.image||'decor'}}).filter(n=>n.cost>0&&n.slug);
+    weddingNeeds=items.map(it=>{const f=defaults.get(it.slug)||{};return {name:it.name||it.slug,cost:Number(it.amountNGN)||0,slug:it.slug,description:it.description||f.description||'',image:f.image||'decor',imageUrl:it.imageUrl||''}}).filter(n=>n.cost>0&&n.slug);
   }
   renderNeeds(Array.isArray(data?.contributions)?data.contributions:[]);
 };

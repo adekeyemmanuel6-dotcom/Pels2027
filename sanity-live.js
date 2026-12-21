@@ -20,7 +20,7 @@ async function connectSanity() {
   });
   const query = `{
     "budget": *[_type == "weddingBudget" && _id == "weddingBudget"][0] {
-      items[]{name, "slug": slug.current, amountNGN, description}
+      items[]{name, "slug": slug.current, amountNGN, description, "imageUrl": image.asset->url}
     },
     "contributions": *[_type == "contribution" && status == "confirmed"] {
       amountNGN, itemSlug
