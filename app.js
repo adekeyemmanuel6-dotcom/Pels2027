@@ -108,9 +108,6 @@ document.querySelector('#contribute').addEventListener('click',()=>{
   openContribution(null,amount);
 });
 function showToast(text){const t=document.querySelector('.toast');t.textContent=text;t.classList.add('show');clearTimeout(showToast.timer);showToast.timer=setTimeout(()=>t.classList.remove('show'),2800)}
-const menuButton=document.querySelector('.menu-toggle'),nav=document.querySelector('.main-nav');
-menuButton.addEventListener('click',()=>{const open=nav.classList.toggle('open');menuButton.setAttribute('aria-expanded',String(open));menuButton.setAttribute('aria-label',open?'Close menu':'Open menu')});
-nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menuButton.setAttribute('aria-expanded','false')}));
 
 let installmentPlan=null;
 const pledgeTotal=document.querySelector('#pledge-total');

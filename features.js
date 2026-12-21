@@ -57,6 +57,16 @@
     }
   }
 
+  /* ---------- Mobile menu (both pages) ---------- */
+  const menuBtn=$('.menu-toggle'),nav=$('.main-nav');
+  if(menuBtn&&nav){
+    const set=(open)=>{nav.classList.toggle('open',open);document.body.classList.toggle('menu-open',open);menuBtn.setAttribute('aria-expanded',String(open));menuBtn.setAttribute('aria-label',open?'Close menu':'Open menu')};
+    menuBtn.addEventListener('click',()=>set(!nav.classList.contains('open')));
+    nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>set(false)));
+    addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){set(false);menuBtn.focus()}});
+    matchMedia('(min-width:1025px)').addEventListener('change',e=>{if(e.matches)set(false)});
+  }
+
   /* ---------- Gifts page ---------- */
   const copyBtn=$('#copy-acct');
   if(copyBtn)copyBtn.addEventListener('click',async()=>{
