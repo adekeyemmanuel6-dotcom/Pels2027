@@ -73,6 +73,11 @@
   }
 
   /* ---------- Gifts page ---------- */
+  document.querySelectorAll('[data-copy]').forEach(btn=>btn.addEventListener('click',async()=>{
+    const o=btn.innerHTML;
+    try{await navigator.clipboard.writeText(btn.dataset.copy)}catch(e){const r=document.createRange();r.selectNodeContents(btn.previousElementSibling);getSelection().removeAllRanges();getSelection().addRange(r);document.execCommand('copy')}
+    btn.textContent='Copied ✓';setTimeout(()=>btn.innerHTML=o,1800);
+  }));
   const copyBtn=$('#copy-acct');
   if(copyBtn)copyBtn.addEventListener('click',async()=>{
     const n=copyBtn.dataset.number,o=copyBtn.innerHTML;

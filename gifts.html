@@ -26,7 +26,7 @@
       <span class="heart-badge">♡</span>
       <p class="eyebrow"><span></span> WITH LOVE</p>
       <h1>Your presence is our present.</h1>
-      <p class="lead">Celebrating with you is the greatest gift we could receive. If you would still like to bless our next chapter, you can sponsor a part of our wedding below, or choose any of the optional gift methods further down, with all our gratitude.</p>
+      <p class="lead">Celebrating with you is the greatest gift we could receive. If you would still like to bless our next chapter, you can sponsor a part of our wedding below, or give through PayPal or OPay further down, with all our gratitude.</p>
     </section>
     <section class="needs section" id="needs"><div class="section-heading"><p class="eyebrow eyebrow-dark">THE WEDDING NEEDS</p><h2>Sponsor a Part of<br/><em>Our Love Story</em></h2><p>Choose a wedding need to sponsor in full or in part. No contribution is too small.</p></div>
       <div class="needs-summary" aria-live="polite"><p><span>Total budget</span><strong id="budget-total">₦0</strong></p><p><span>Received</span><strong id="total-received">₦0</strong></p><p><span>Remaining</span><strong id="budget-remaining">₦0</strong></p><p><span>Fully sponsored</span><strong id="fully-sponsored">0</strong></p></div>
@@ -34,14 +34,10 @@
       <div class="needs-any"><p>Prefer to give any amount?</p><button class="button button-plum" id="give-any" type="button">Contribute any amount <span>↗</span></button></div></section>
     <section class="methods" id="methods">
       <div class="methods-wrap">
-        <div class="methods-head"><div><p class="eyebrow eyebrow-dark">OPTIONAL GIFT METHODS</p><h2>Choose what feels easiest.</h2></div><p>Every method below is optional. Please use only the official links shown on this website.</p></div>
+        <div class="methods-head"><div><p class="eyebrow eyebrow-dark">OPTIONAL GIFT METHODS</p><h2>Choose what feels easiest.</h2></div><p>Both methods are optional. Please use only the details shown on this website.</p></div>
         <div class="method-grid" id="method-grid">
-          <!-- Replace each href="" with the couple's real payment link. Empty links show as disabled. -->
-          <article class="method"><div class="method-top"><span class="method-icon">P</span><span class="method-num">01</span></div><h3>PayPal</h3><p>Send a gift securely through PayPal.</p><a class="method-btn" href="" target="_blank" rel="noopener" data-link="paypal">Continue ↗</a></article>
-          <article class="method"><div class="method-top"><span class="method-icon">R</span><span class="method-num">02</span></div><h3>Revolut</h3><p>Send in your preferred currency with Revolut.</p><a class="method-btn" href="" target="_blank" rel="noopener" data-link="revolut">Continue ↗</a></article>
-          <article class="method"><div class="method-top"><span class="method-icon">W</span><span class="method-num">03</span></div><h3>Wise</h3><p>An easy option for international transfers.</p><a class="method-btn" href="" target="_blank" rel="noopener" data-link="wise">Continue ↗</a></article>
-          <article class="method wide bank"><div class="method-top"><span class="method-icon">⌂</span><span class="method-num">04</span></div><h3>OPay</h3><span class="acct-name">Peace Adeola Akinyemi</span><p class="acct-no" id="acct-no">8079747711</p><button class="method-btn" id="copy-acct" type="button" data-number="8079747711">Copy account number</button></article>
-          <article class="method wide surprise"><div class="method-top"><span class="method-icon">♡</span><span class="method-num">05</span></div><h3>Surprise us</h3><p>Prefer to choose something yourself? We'd be delighted by any thoughtful surprise: physical, handmade, sentimental, or an experience to enjoy together.</p><a class="method-btn" href="" target="_blank" rel="noopener" data-link="delivery">Arrange delivery ↗</a></article>
+          <article class="method wide paypal"><div class="method-top"><span class="method-icon">P</span><span class="method-num">01</span></div><h3>PayPal</h3><span class="acct-name">Send to this PayPal email</span><p class="acct-no" id="paypal-email">adekeyedavidadebola13@gmail.com</p><button class="method-btn" type="button" data-copy="adekeyedavidadebola13@gmail.com">Copy PayPal email</button></article>
+          <article class="method wide bank"><div class="method-top"><span class="method-icon">⌂</span><span class="method-num">02</span></div><h3>OPay</h3><span class="acct-name">Peace Adeola Akinyemi</span><p class="acct-no" id="acct-no">8079747711</p><button class="method-btn" id="copy-acct" type="button" data-number="8079747711">Copy account number</button></article>
         </div>
         <p class="gift-note">Whether it's a gift, a kind note, or simply celebrating beside us, your thoughtfulness means the world. Nothing is expected, and your presence remains our priority.</p>
       </div>
@@ -51,7 +47,6 @@
 <dialog class="contribution-dialog" id="contribution-dialog"><button class="dialog-close" aria-label="Close" type="button">×</button><span class="dialog-mark">P<span>&</span>E</span><p class="eyebrow eyebrow-dark">PELS 2027 · NAIRA CONTRIBUTION</p><h2 id="dialog-title">Be part of our story</h2><p id="dialog-message"></p><div id="amount-step"><label class="dialog-label" for="item-amount">Contribution amount (₦)</label><input class="dialog-input" id="item-amount" type="number" min="1" step="1" inputmode="numeric"/><p class="dialog-hint" id="amount-hint"></p><button class="button button-plum" id="show-transfer" type="button">Continue to bank transfer</button></div><div id="transfer-step" hidden><p class="dialog-amount" id="dialog-amount"></p><div class="transfer-details"><p><span>Bank</span><strong>OPay</strong></p><p><span>Account name</span><strong>Peace Adeola Akinyemi</strong></p><p><span>Account number</span><strong>8079747711</strong></p><button class="copy-account" id="copy-account" type="button">Copy account number</button></div><p class="transfer-note">After your transfer, keep your receipt. The couple verifies transfers in OPay and records confirmed gifts; the public progress then updates automatically.</p><button class="button dialog-ok" type="button">Done</button></div><small class="dialog-footnote">No contribution is recorded by opening this page.</small></dialog>
   <div class="toast" role="status" aria-live="polite"></div>
   <script src="app.js"></script>
-  <script>document.querySelectorAll('.method-btn[data-link]').forEach(a=>{if(!a.getAttribute('href')){a.setAttribute('aria-disabled','true');a.removeAttribute('target');a.textContent='Link coming soon'}})</script>
   <script src="features.js"></script>
   <script>window.PELS_SANITY_CONFIG = {projectId: "qbz6zucr", dataset: "production"};</script>
   <script type="module" src="sanity-live.js"></script>
