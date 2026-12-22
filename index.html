@@ -19,7 +19,7 @@
   <link rel="stylesheet" href="modern.css" />
 </head>
 <body>
-  <div class="invite" id="invite" role="dialog" aria-modal="true" aria-labelledby="invite-title">
+  <div class="invite" id="invite" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="invite-title">
     <div class="invite-glow-bg"></div>
     <div class="invite-particles" aria-hidden="true"></div>
     <div class="invite-stars"></div>
@@ -36,7 +36,7 @@
         <div class="env-seal-glow"></div>
         <div class="env-seal-wrap"><button class="invitation-seal" id="seal" type="button" aria-label="Open Peace and Emmanuel's wedding invitation"><span>P&amp;E</span></button></div>
       </div>
-      <div class="invite-foot"><button type="button" id="seal-hint">Tap the seal to open</button></div>
+      <div class="invite-foot"><button type="button" id="seal-hint"><span class="hint-touch">Tap the seal to open</span><span class="hint-mouse">Click the seal to open</span></button></div>
     </div>
   </div>
     <header class="site-header" id="top">

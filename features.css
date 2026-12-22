@@ -125,3 +125,14 @@ body.invite-lock{overflow:hidden}
 .return-home a{font:700 .72rem var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--ink);text-decoration:none}
 @media(max-width:860px){.method,.method.wide{grid-column:span 6}.method{min-height:0}.chapter{padding-left:52px}}
 @media(prefers-reduced-motion:reduce){.envelope,.seal,.invite-star,.song-toggle .eq i{animation:none}.invite *{transition-duration:.01s!important}}
+
+/* --- desktop: whole envelope is clickable, with hover/keyboard feedback --- */
+.invite:focus{outline:none}
+.invitation-envelope{cursor:pointer}
+.hint-mouse{display:none}
+@media(hover:hover) and (pointer:fine){.hint-touch{display:none}.hint-mouse{display:inline}}
+.invitation-seal{transition:scale .3s cubic-bezier(.22,.8,.24,1),filter .3s,transform .5s,opacity .5s}
+.invitation-envelope:hover .invitation-seal,.invitation-seal:hover,.invitation-seal:focus-visible{scale:1.12;filter:drop-shadow(0 12px 26px rgba(244,207,112,.55)) brightness(1.08)}
+.invitation-envelope:hover .env-seal-glow{transform:scale(1.25);opacity:1}
+.invite:not(.is-open) .invitation-envelope:hover .env-flap{transform:perspective(900px) rotateX(16deg)}
+.invite-foot button{transition:color .25s}.invite-foot button:hover{color:#fff;text-decoration:underline;text-underline-offset:6px}

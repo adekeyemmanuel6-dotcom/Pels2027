@@ -51,9 +51,14 @@
         invite.classList.add('is-open');play();
         setTimeout(finish,2600);
       };
-      seal.addEventListener('click',open);
+      seal.addEventListener('click',(e)=>{e.stopPropagation();open()});
+      $('#envelope',invite).addEventListener('click',open);        // click anywhere on the envelope
+      addEventListener('keydown',(e)=>{                               // Enter / Space / arrow also opens
+        if(!document.body.contains(invite)||invite.classList.contains('is-open'))return;
+        if(['Enter',' ','ArrowDown'].includes(e.key)&&!(e.target.closest&&e.target.closest('.skip,.song-toggle'))){e.preventDefault();open()}
+      });
       $('#seal-hint',invite).addEventListener('click',open);
-      seal.focus({preventScroll:true});
+      invite.focus({preventScroll:true});
     }
   }
 
