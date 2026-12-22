@@ -121,3 +121,4 @@
 .scripture blockquote.small+blockquote.small{margin-top:26px}
 .timeline{grid-template-columns:repeat(7,1fr)}
 @media(max-width:899px){.timeline{grid-template-columns:1fr}}
+.scripture blockquote:first-of-type{margin-bottom:clamp(28px,4vw,48px)}
