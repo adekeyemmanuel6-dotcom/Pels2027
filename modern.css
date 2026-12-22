@@ -401,3 +401,10 @@ body.lb-open{overflow:hidden}
 .method.paypal .acct-no{font:500 clamp(1.05rem,2.2vw,1.45rem) var(--ui);letter-spacing:.02em;margin:0;overflow-wrap:anywhere;color:var(--text)}
 .method.paypal .acct-name{color:var(--gold-ink)}
 .method.paypal .method-btn{width:auto;align-self:flex-start;padding:14px 22px}
+
+/* homepage story photo: compact 3:4 portrait */
+.story .story-photo{display:flex;justify-content:center}
+.story .photo-frame{width:min(360px,78%)}
+.story .photo-art{height:auto!important;aspect-ratio:3/4;background-size:cover}
+@media(max-width:680px){.story .photo-frame{width:min(300px,76%)}.story .photo-art{height:auto!important}}
+.story-photo-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block}
