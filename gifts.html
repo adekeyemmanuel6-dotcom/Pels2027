@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#32184c" />
-  <meta name="description" content="Optional ways to bless Peace & Emmanuel's next chapter." />
+  <meta name="description" content="Sponsor a wedding need or optional ways to bless Peace & Emmanuel's next chapter." />
   <title>Gifts & Support — PELS 2027</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -19,16 +19,20 @@
   <header class="site-header" id="top">
     <a class="brand" href="index.html" aria-label="PELS 2027 home"><span class="monogram">P<span>&</span>E</span><span class="brand-name">PELS <b>2027</b><small>PEACE & EMMANUEL'S LOVE STORY</small></span></a>
     <button class="menu-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
-    <nav class="main-nav" aria-label="Main navigation"><a href="index.html#story">Our Story</a><a href="index.html#needs">Wedding Needs</a><a href="gifts.html" aria-current="page">Gifts &amp; Support</a><a class="nav-cta" href="index.html#needs">Sponsor a Need <span>↗</span></a></nav>
+    <nav class="main-nav" aria-label="Main navigation"><a href="index.html#story">Our Story</a><a href="index.html#gallery">Gallery</a><a href="gifts.html#needs">Wedding Needs</a><a href="gifts.html" aria-current="page">Gifts &amp; Support</a><a class="nav-cta" href="gifts.html#needs">Sponsor a Need <span>↗</span></a></nav>
   </header>
   <main>
     <section class="gifts-hero">
       <span class="heart-badge">♡</span>
       <p class="eyebrow"><span></span> WITH LOVE</p>
       <h1>Your presence is our present.</h1>
-      <p class="lead">Celebrating with you is the greatest gift we could receive. If you would still like to bless our next chapter, we've gathered a few optional ways below, with all our gratitude.</p>
+      <p class="lead">Celebrating with you is the greatest gift we could receive. If you would still like to bless our next chapter, you can sponsor a part of our wedding below, or choose any of the optional gift methods further down, with all our gratitude.</p>
     </section>
-    <section class="methods">
+    <section class="needs section" id="needs"><div class="section-heading"><p class="eyebrow eyebrow-dark">THE WEDDING NEEDS</p><h2>Sponsor a Part of<br/><em>Our Love Story</em></h2><p>Choose a wedding need to sponsor in full or in part. No contribution is too small.</p></div>
+      <div class="needs-summary" aria-live="polite"><p><span>Total budget</span><strong id="budget-total">₦0</strong></p><p><span>Received</span><strong id="total-received">₦0</strong></p><p><span>Remaining</span><strong id="budget-remaining">₦0</strong></p><p><span>Fully sponsored</span><strong id="fully-sponsored">0</strong></p></div>
+      <div class="needs-grid" id="needs-grid"></div>
+      <div class="needs-any"><p>Prefer to give any amount?</p><button class="button button-plum" id="give-any" type="button">Contribute any amount <span>↗</span></button></div></section>
+    <section class="methods" id="methods">
       <div class="methods-wrap">
         <div class="methods-head"><div><p class="eyebrow eyebrow-dark">OPTIONAL GIFT METHODS</p><h2>Choose what feels easiest.</h2></div><p>Every method below is optional. Please use only the official links shown on this website.</p></div>
         <div class="method-grid" id="method-grid">
@@ -44,8 +48,13 @@
     </section>
     <section class="return-home"><a href="index.html">← Return home</a></section>
   </main>
+<dialog class="contribution-dialog" id="contribution-dialog"><button class="dialog-close" aria-label="Close" type="button">×</button><span class="dialog-mark">P<span>&</span>E</span><p class="eyebrow eyebrow-dark">PELS 2027 · NAIRA CONTRIBUTION</p><h2 id="dialog-title">Be part of our story</h2><p id="dialog-message"></p><div id="amount-step"><label class="dialog-label" for="item-amount">Contribution amount (₦)</label><input class="dialog-input" id="item-amount" type="number" min="1" step="1" inputmode="numeric"/><p class="dialog-hint" id="amount-hint"></p><button class="button button-plum" id="show-transfer" type="button">Continue to bank transfer</button></div><div id="transfer-step" hidden><p class="dialog-amount" id="dialog-amount"></p><div class="transfer-details"><p><span>Bank</span><strong>OPay</strong></p><p><span>Account name</span><strong>Peace Adeola Akinyemi</strong></p><p><span>Account number</span><strong>8079747711</strong></p><button class="copy-account" id="copy-account" type="button">Copy account number</button></div><p class="transfer-note">After your transfer, keep your receipt. The couple verifies transfers in OPay and records confirmed gifts; the public progress then updates automatically.</p><button class="button dialog-ok" type="button">Done</button></div><small class="dialog-footnote">No contribution is recorded by opening this page.</small></dialog>
+  <div class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
   <script>document.querySelectorAll('.method-btn[data-link]').forEach(a=>{if(!a.getAttribute('href')){a.setAttribute('aria-disabled','true');a.removeAttribute('target');a.textContent='Link coming soon'}})</script>
   <script src="features.js"></script>
-  <script>if(!matchMedia("(prefers-reduced-motion:reduce)").matches&&"IntersectionObserver"in window){const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add("is-in");io.unobserve(x.target)}}),{threshold:.12});document.querySelectorAll(".section-heading,.story-copy,.chapter,.vision-card,.steps article,.method,.faq-head").forEach(el=>{el.classList.add("reveal");io.observe(el)})}</script>
+  <script>window.PELS_SANITY_CONFIG = {projectId: "qbz6zucr", dataset: "production"};</script>
+  <script type="module" src="sanity-live.js"></script>
+  <script>if(!matchMedia("(prefers-reduced-motion:reduce)").matches&&"IntersectionObserver"in window){const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add("is-in");io.unobserve(x.target)}}),{threshold:.12});document.querySelectorAll(".section-heading,.method").forEach(el=>{el.classList.add("reveal");io.observe(el)})}</script>
 </body>
 </html>
