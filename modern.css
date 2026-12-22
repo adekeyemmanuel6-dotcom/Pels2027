@@ -408,3 +408,5 @@ body.lb-open{overflow:hidden}
 .story .photo-art{height:auto!important;aspect-ratio:3/4;background-size:cover}
 @media(max-width:680px){.story .photo-frame{width:min(300px,76%)}.story .photo-art{height:auto!important}}
 .story-photo-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block}
+
+.footer .credit{display:block;margin-top:6px;opacity:.75}

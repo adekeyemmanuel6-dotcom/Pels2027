@@ -117,3 +117,7 @@
 }
 @media(max-width:560px){.support-actions .button{width:100%}.story-hero{padding-top:120px}.build>div{grid-template-columns:1fr;gap:2px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+.role{margin:-8px 0 0;font:600 .68rem var(--ui);letter-spacing:.22em;text-transform:uppercase;color:var(--gold-ink)}
+.scripture blockquote.small+blockquote.small{margin-top:26px}
+.timeline{grid-template-columns:repeat(7,1fr)}
+@media(max-width:899px){.timeline{grid-template-columns:1fr}}
